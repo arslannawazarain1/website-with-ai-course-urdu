@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meethi Tokri | Home-baked cakes in Lahore</title>
+  <meta name="description" content="Order home-baked cakes, brownies, cookies and cupcakes in Lahore on WhatsApp. Delivery in Johar Town, Model Town and Faisal Town.">
+  <style>
+    /* Colours in one place, so they are easy to change */
+    :root { --cream: #FFF8EE; --brown: #3B2314; --pink: #B3204D; --line: #E6D5BF; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--brown);
+           font-family: Verdana, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6; }
+    header, section, footer { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+    h1 { font-size: 44px; margin: 24px 0 8px; }
+    h2 { font-size: 28px; margin: 0 0 16px; }
+    h3 { font-size: 21px; margin: 0; }
+    p { margin: 6px 0; }
+
+    .button { display: inline-block; margin-top: 16px; padding: 14px 24px; border: 0; border-radius: 6px;
+              background: var(--pink); color: white; font: bold 17px Verdana, sans-serif;
+              text-decoration: none; cursor: pointer; }
+    .button:hover, .button:focus-visible { background: #8C163B; }
+
+    .items { display: grid; gap: 16px; }
+    article { background: white; border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+    article img { width: 100%; height: auto; border-radius: 4px; display: block; margin-bottom: 12px; }
+    .price { font-weight: bold; color: var(--pink); }
+
+    label { display: block; margin-top: 12px; }
+    select, input { width: 100%; max-width: 360px; padding: 12px; font-size: 17px; border: 1px solid var(--brown);
+                    border-radius: 6px; background: white; color: var(--brown); }
+
+    footer { border-top: 1px solid var(--line); }
+
+    /* On a laptop, show the menu in two columns */
+    @media (min-width: 700px) {
+      .items { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Name and message -->
+  <header>
+    <h1>Meethi Tokri</h1>
+    <p>Home-baked cakes in Lahore. Ghar ka bana, dil se bana.</p>
+    <a class="button" href="#order">Order on WhatsApp</a>
+  </header>
+
+  <!-- Menu -->
+  <section id="menu">
+    <h2>Menu</h2>
+    <div class="items">
+    <article>
+      <img src="images/chocolate-cake.jpg" alt="Chocolate cake on a white plate" width="600" height="400">
+      <h3>Chocolate Cake</h3>
+      <p>Two pounds, soft and rich.</p>
+      <p class="price">Rs 1800</p>
+    </article>
+    <article>
+      <img src="images/brownie-box.jpg" alt="Box of nine brownies" width="600" height="400">
+      <h3>Brownie Box</h3>
+      <p>Nine fudgy pieces.</p>
+      <p class="price">Rs 900</p>
+    </article>
+    <article>
+      <img src="images/butter-cookies.jpg" alt="Pile of round butter cookies" width="600" height="400">
+      <h3>Butter Cookies</h3>
+      <p>Half a kilo, for chai time.</p>
+      <p class="price">Rs 700</p>
+    </article>
+    <article>
+      <img src="images/cupcakes.jpg" alt="Cupcakes with pink icing" width="600" height="400">
+      <h3>Cupcakes (6)</h3>
+      <p>Vanilla, with your choice of colour.</p>
+      <p class="price">Rs 1100</p>
+    </article>
+    </div>
+  </section>
+
+  <!-- Order box -->
+  <section id="order">
+    <h2>Order now</h2>
+    <label for="item">What would you like?</label>
+    <select id="item">
+      <option value="1800">Chocolate Cake</option>
+      <option value="900">Brownie Box</option>
+      <option value="700">Butter Cookies</option>
+      <option value="1100">Cupcakes (6)</option>
+    </select>
+    <label for="qty">How many?</label>
+    <input id="qty" type="number" min="1" max="20" value="1">
+    <p>Total: <strong id="total">Rs 1800</strong></p>
+    <button class="button" id="send">Order on WhatsApp</button>
+  </section>
+
+  <!-- How to order -->
+  <section id="how">
+    <h2>How to order</h2>
+    <ol>
+      <li>Pick what you like from the menu.</li>
+      <li>Send us the order on WhatsApp, one day before.</li>
+      <li>We confirm the time and bring it to your door.</li>
+    </ol>
+  </section>
+
+  <!-- Delivery -->
+  <section id="delivery">
+    <h2>Delivery</h2>
+    <p>Johar Town, Model Town and Faisal Town. Every day, 11 AM to 8 PM.</p>
+  </section>
+
+  <!-- Contact -->
+  <footer id="contact">
+    <p>WhatsApp: 0300 0000000</p>
+  </footer>
+
+  <script>
+    // Our WhatsApp number
+    const phone = "923000000000"; // 92 for Pakistan, no 0 and no +
+
+    // Find the parts of the order box
+    const item = document.getElementById("item");
+    const qty = document.getElementById("qty");
+    const total = document.getElementById("total");
+
+    // Price x quantity (never less than 1)
+    function getTotal() {
+      return Number(item.value) * Math.max(1, Number(qty.value));
+    }
+
+    // Show the new total whenever something changes
+    function showTotal() {
+      total.textContent = "Rs " + getTotal();
+    }
+    item.addEventListener("change", showTotal);
+    qty.addEventListener("input", showTotal);
+    showTotal(); // also when the page opens
+
+    // Write the order and open WhatsApp
+    document.getElementById("send").addEventListener("click", function () {
+      const name = item.options[item.selectedIndex].text;
+      const message = "Assalam o Alaikum! I want to order: " + name + " x " + Math.max(1, Number(qty.value)) + ". Total: Rs " + getTotal();
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message));
+    });
+  </script>
+
+</body>
+</html>

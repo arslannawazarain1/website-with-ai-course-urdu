@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamza | Websites for small shops</title>
+  <meta name="description" content="I make simple one-page websites for small businesses in Lahore, with WhatsApp ordering.">
+  <style>
+    /* Colours in one place, so they are easy to change */
+    :root { --cream: #F6F7F2; --brown: #1E2A25; --pink: #1F5F4A; --line: #CBD5CC; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--brown);
+           font-family: Verdana, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6; }
+    header, section, footer { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+    h1 { font-size: 44px; margin: 24px 0 8px; }
+    h2 { font-size: 28px; margin: 0 0 16px; }
+    h3 { font-size: 21px; margin: 0; }
+    p { margin: 6px 0; }
+
+    .button { display: inline-block; margin-top: 16px; padding: 14px 24px; border: 0; border-radius: 6px;
+              background: var(--pink); color: white; font: bold 17px Verdana, sans-serif;
+              text-decoration: none; cursor: pointer; }
+    .button:hover, .button:focus-visible { background: #174838; }
+
+    .items { display: grid; gap: 16px; }
+    article { background: white; border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+    .price { font-weight: bold; color: var(--pink); }
+
+    footer { border-top: 1px solid var(--line); }
+
+    /* On a laptop, show the menu in two columns */
+    @media (min-width: 700px) {
+      .items { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hamza</h1>
+    <p>I make one-page websites for small shops, with orders on WhatsApp.</p>
+    <a class="button" href="https://wa.me/923000000000">Message me on WhatsApp</a>
+  </header>
+
+  <section id="work">
+    <h2>My work</h2>
+    <div class="items">
+      <article>
+        <h3>Meethi Tokri, home bakery</h3>
+        <p>Practice project. Menu, prices and an order box that opens WhatsApp with the order written.</p>
+        <p><a href="../final/index.html">Open the website</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="offer">
+    <h2>What you get</h2>
+    <ol>
+      <li>One page that opens well on a phone.</li>
+      <li>Your own photos, menu and prices.</li>
+      <li>A button that brings orders to your WhatsApp.</li>
+    </ol>
+  </section>
+
+</body>
+</html>
